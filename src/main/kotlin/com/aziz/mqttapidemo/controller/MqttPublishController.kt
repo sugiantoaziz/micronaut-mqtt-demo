@@ -14,6 +14,13 @@ class MqttPublishController(private val mqttPublishService: MqttPublishService) 
     
     private val logger = LoggerFactory.getLogger(MqttPublishController::class.java)
     
+    /**
+     * Publishes a message to the specified MQTT topic.
+     * Requires valid API key in X-API-Key header.
+     *
+     * @param request The publish request containing topic and message
+     * @return HttpResponse with publish result
+     */
     @Post("/publish")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
